@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""
-Defects4J + LLM debugging study runner (v2)
-
-Key changes from v1:
-- Models return deterministic source edits instead of unified git patches.
-- Baseline checkout/context/testing is done ONCE per bug, not once per model.
-- After an edit, triggering tests are run FIRST.
-- The full Defects4J test suite runs only if all triggering tests pass.
-- --trigger-only can be used for fast pilot/testing runs.
-- Model responses, edits, prompts, logs, and CSV results are preserved.
-
-IMPORTANT:
-Explanation correctness is intentionally NOT scored automatically.
-Fill explanation_score manually using the 0/1/2 rubric.
-
-Requires:
-    Python 3.10+
-    requests
-    defects4j on PATH
-    git on PATH
-    Java 11 for Defects4J reproducibility
-"""
 
 from __future__ import annotations
 
