@@ -7,8 +7,9 @@ import matplotlib.pyplot as plt
 # Configuration
 # =========================
 
-INPUT_FILE = "results.csv"
-OUTPUT_DIR = Path("figures")
+PROJECT_DIR = Path(__file__).resolve().parent
+INPUT_FILE = PROJECT_DIR / "results.csv"
+OUTPUT_DIR = PROJECT_DIR / "figures"
 
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -623,3 +624,70 @@ print(
     f"Figures saved to: "
     f"{OUTPUT_DIR.resolve()}"
 )
+
+
+# Figure 5 and RQ3 data
+GROUPS = {
+    "Numeric / Calculation": [1, 3, 22, 49],
+    "Parsing / Validation": [5, 9, 10, 11, 12, 16, 24, 36, 41, 43, 44, 54, 58, 62],
+    "String / Unicode / Escaping": [6, 17, 28, 40, 42, 46, 52],
+    "Date / Time": [8, 21, 26, 38, 53, 65],
+    "State / Resource / Null": [32, 34, 47, 50, 55, 57],
+    "Buffer / Bounds": [45, 59, 60, 61],
+    "API / Type / Equality": [4, 14, 23, 37, 64],
+    "Serialization / Class Loading": [13, 56],
+    "Logic / Control Flow": [7, 51],
+}
+DEFECT_TYPES = {f"Lang-{number}": group for group, numbers in GROUPS.items() for number in numbers}
+if len(DEFECT_TYPES) != 50:
+    raise ValueError("Figure 5 defect groups must contain exactly 50 defects")
+
+type_counts = {group: Counter() for group in GROUPS}
+seen = set()
+for row in rows:
+    bug_id = row["bug_id"].strip()
+    model = row["model_name"].strip()
+    score = row["explanation_final"].strip()
+    if bug_id not in DEFECT_TYPES or score not in EXPLANATION_LABELS or not model:
+        raise ValueError(f"Invalid Figure 5 row: {bug_id}, {model}, score={score!r}")
+    if (bug_id, model) in seen:
+        raise ValueError(f"Duplicate Figure 5 observation: {bug_id}, {model}")
+    seen.add((bug_id, model))
+    type_counts[DEFECT_TYPES[bug_id]][EXPLANATION_LABELS[score]] += 1
+
+groups = list(GROUPS)
+totals = [sum(type_counts[group].values()) for group in groups]
+fig, ax = plt.subplots(figsize=(8, 5.4))
+left = [0.0] * len(groups)
+for label in categories:
+    values = [100 * type_counts[group][label] / total for group, total in zip(groups, totals)]
+    bars = ax.barh(range(len(groups)), values, left=left, label=label)
+    for index, (bar, percentage) in enumerate(zip(bars, values)):
+        if percentage >= 8:
+            count = type_counts[groups[index]][label]
+            ax.text(left[index] + percentage / 2, bar.get_y() + bar.get_height() / 2, f"{count} ({percentage:.0f}%)", ha="center", va="center", fontsize=8)
+    left = [current + value for current, value in zip(left, values)]
+ax.set_yticks(range(len(groups)), [f"{group} (n={total})" for group, total in zip(groups, totals)])
+ax.invert_yaxis()
+ax.set_xlim(0, 100)
+ax.set_xlabel("Share of explanations (%)")
+ax.set_title("Final Explanation Correctness by Defect Type")
+ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.12))
+fig.tight_layout()
+for extension in ("pdf", "png"):
+    fig.savefig(OUTPUT_DIR / f"figure5_explanation_by_defect_type.{extension}", dpi=300, bbox_inches="tight")
+plt.close(fig)
+
+with (OUTPUT_DIR / "rq3_defect_type_summary.csv").open("w", newline="", encoding="utf-8") as handle:
+    writer = csv.writer(handle)
+    writer.writerow(["Defect type", "Observations", "Correct", "Partial", "Incorrect", "Correct (%)", "Partial (%)", "Incorrect (%)"])
+    for group, total in zip(groups, totals):
+        counts = [type_counts[group][label] for label in categories]
+        writer.writerow([group, total, *counts, *[round(100 * count / total, 2) for count in counts]])
+
+with (OUTPUT_DIR / "rq3_defect_type_mapping.csv").open("w", newline="", encoding="utf-8") as handle:
+    writer = csv.writer(handle)
+    writer.writerow(["bug_id", "defect_type"])
+    writer.writerows(sorted(DEFECT_TYPES.items(), key=lambda item: int(item[0].split("-")[1])))
+
+print("Figure 5 and RQ3 summary saved.")

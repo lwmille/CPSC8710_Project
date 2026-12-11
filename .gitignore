@@ -1,0 +1,14 @@
+# Local credentials and machine-specific files
+models.local.json
+.DS_Store
+
+# Generated scorer output
+explanation_*audit*.jsonl
+*.before_scoring_*.csv
+*.before_semantic_rescore_*.csv
+*.tmp
+judge_debug/
+
+# Local Defects4J/runtime artifacts
+workspaces/
+logs/
