@@ -1,0 +1,10 @@
+Defect type,Observations,Correct,Partial,Incorrect,Correct (%),Partial (%),Incorrect (%)
+Numeric / Calculation,8,6,1,1,75.0,12.5,12.5
+Parsing / Validation,28,21,3,4,75.0,10.71,14.29
+String / Unicode / Escaping,14,12,2,0,85.71,14.29,0.0
+Date / Time,12,11,0,1,91.67,0.0,8.33
+State / Resource / Null,12,11,0,1,91.67,0.0,8.33
+Buffer / Bounds,8,5,2,1,62.5,25.0,12.5
+API / Type / Equality,10,9,1,0,90.0,10.0,0.0
+Serialization / Class Loading,4,4,0,0,100.0,0.0,0.0
+Logic / Control Flow,4,4,0,0,100.0,0.0,0.0

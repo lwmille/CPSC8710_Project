@@ -1,0 +1,51 @@
+bug_id,defect_type
+Lang-1,Numeric / Calculation
+Lang-3,Numeric / Calculation
+Lang-4,API / Type / Equality
+Lang-5,Parsing / Validation
+Lang-6,String / Unicode / Escaping
+Lang-7,Logic / Control Flow
+Lang-8,Date / Time
+Lang-9,Parsing / Validation
+Lang-10,Parsing / Validation
+Lang-11,Parsing / Validation
+Lang-12,Parsing / Validation
+Lang-13,Serialization / Class Loading
+Lang-14,API / Type / Equality
+Lang-16,Parsing / Validation
+Lang-17,String / Unicode / Escaping
+Lang-21,Date / Time
+Lang-22,Numeric / Calculation
+Lang-23,API / Type / Equality
+Lang-24,Parsing / Validation
+Lang-26,Date / Time
+Lang-28,String / Unicode / Escaping
+Lang-32,State / Resource / Null
+Lang-34,State / Resource / Null
+Lang-36,Parsing / Validation
+Lang-37,API / Type / Equality
+Lang-38,Date / Time
+Lang-40,String / Unicode / Escaping
+Lang-41,Parsing / Validation
+Lang-42,String / Unicode / Escaping
+Lang-43,Parsing / Validation
+Lang-44,Parsing / Validation
+Lang-45,Buffer / Bounds
+Lang-46,String / Unicode / Escaping
+Lang-47,State / Resource / Null
+Lang-49,Numeric / Calculation
+Lang-50,State / Resource / Null
+Lang-51,Logic / Control Flow
+Lang-52,String / Unicode / Escaping
+Lang-53,Date / Time
+Lang-54,Parsing / Validation
+Lang-55,State / Resource / Null
+Lang-56,Serialization / Class Loading
+Lang-57,State / Resource / Null
+Lang-58,Parsing / Validation
+Lang-59,Buffer / Bounds
+Lang-60,Buffer / Bounds
+Lang-61,Buffer / Bounds
+Lang-62,Parsing / Validation
+Lang-64,API / Type / Equality
+Lang-65,Date / Time

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "GPT-6 Luna",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "api_key": ""
+  },
+  {
+    "name": "Claude Haiku 5.5",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "api_key": ""
+  }
+]
