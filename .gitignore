@@ -8,6 +8,9 @@ explanation_*audit*.jsonl
 *.before_semantic_rescore_*.csv
 *.tmp
 judge_debug/
+results/*.jsonl
+results/*.before_*.csv
+results/*.tmp
 
 # Local Defects4J/runtime artifacts
 workspaces/

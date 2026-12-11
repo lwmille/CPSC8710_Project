@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 # Configuration
 # =========================
 
-PROJECT_DIR = Path(__file__).resolve().parent
-INPUT_FILE = PROJECT_DIR / "results.csv"
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+INPUT_FILE = PROJECT_DIR / "results" / "results.csv"
 OUTPUT_DIR = PROJECT_DIR / "figures"
 
 OUTPUT_DIR.mkdir(exist_ok=True)

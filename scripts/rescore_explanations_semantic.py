@@ -16,7 +16,9 @@ from typing import Any, Callable
 
 import requests
 
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_DIR / "data"
+RESULTS_DIR = PROJECT_DIR / "results"
 REQUIRED = {"bug_id", "model_name", "model_root_cause", "model_explanation", "edit_applied", "patch_passes"}
 JUDGMENT_KEYS = ("same_root_cause", "same_mechanism", "material_contradiction", "important_detail_missing", "symptom_only")
 SYSTEM_PROMPT = """Evaluate whether a model-generated debugging explanation is semantically equivalent to a documented defect root cause. Return only JSON with boolean fields same_root_cause, same_mechanism, material_contradiction, important_detail_missing, symptom_only, plus a brief string justification. Do not require matching wording. Treat correct implementation detail as equivalent. A symptom without a cause is symptom_only."""
@@ -25,12 +27,12 @@ SYSTEM_PROMPT = """Evaluate whether a model-generated debugging explanation is s
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--judge", choices=("openai", "anthropic", "both"), default="both")
-    parser.add_argument("--results", type=Path, default=PROJECT_DIR / "results.csv")
-    parser.add_argument("--models", type=Path, default=PROJECT_DIR / "models.json")
-    parser.add_argument("--ground-truth", type=Path, default=PROJECT_DIR / "ground_truth_corrected.json")
+    parser.add_argument("--results", type=Path, default=RESULTS_DIR / "results.csv")
+    parser.add_argument("--models", type=Path, default=DATA_DIR / "models.json")
+    parser.add_argument("--ground-truth", type=Path, default=DATA_DIR / "ground_truth_corrected.json")
     parser.add_argument("--max-retries", type=int, default=3)
-    parser.add_argument("--audit-gpt", type=Path, default=PROJECT_DIR / "explanation_rescore_audit_gpt.jsonl")
-    parser.add_argument("--audit-claude", type=Path, default=PROJECT_DIR / "explanation_rescore_audit_claude.jsonl")
+    parser.add_argument("--audit-gpt", type=Path, default=RESULTS_DIR / "explanation_rescore_audit_gpt.jsonl")
+    parser.add_argument("--audit-claude", type=Path, default=RESULTS_DIR / "explanation_rescore_audit_claude.jsonl")
     return parser.parse_args()
 
 
